@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Textbook — BioBuddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.upload-hero {
+  padding: 40px 0 20px;
+  text-align: center;
+}
+.upload-hero h1 { margin-bottom: 10px; }
+.upload-hero p { color: var(--ink-soft); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
+
+.dropzone {
+  background: white;
+  border: 3px dashed var(--bio-green);
+  border-radius: var(--r-xl);
+  padding: 60px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.dropzone:hover {
+  background: var(--bio-green-light);
+  transform: translateY(-2px);
+}
+.dropzone.drag-over {
+  background: var(--bio-green-light);
+  border-color: var(--bio-green-dark);
+  transform: scale(1.01);
+}
+.dropzone-icon {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bio-green), var(--bio-blue));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 24px rgba(52, 199, 122, 0.3);
+}
+.dropzone h3 { margin-bottom: 8px; }
+.dropzone p { color: var(--ink-soft); margin-bottom: 18px; }
+.file-types {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.file-type-badge {
+  padding: 6px 14px;
+  background: var(--bio-green-light);
+  color: var(--bio-green-dark);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Options panel */
+.upload-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.opt-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+}
+.opt-card label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* Progress */
+.progress-card {
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+  margin-top: 24px;
+  display: none;
+}
+.progress-card.active { display: block; }
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.progress-bar-wrap {
+  height: 14px;
+  background: var(--bio-green-light);
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bio-green), var(--bio-blue));
+  width: 0%;
+  transition: width 0.3s;
+  border-radius: 7px;
+}
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+.p-step {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  align-items: center;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.p-step.active { background: var(--bio-blue-light); color: var(--bio-blue-dark); font-weight: 700; }
+.p-step.done { background: var(--bio-green-light); color: var(--bio-green-dark); }
+.p-step i { width: 20px; text-align: center; }
+
+/* Tips */
+.tips {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tip {
+  background: white;
+  border-radius: var(--r-md);
+  padding: 18px;
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 12px;
+}
+.tip-icon {
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  background: var(--bio-yellow-light);
+  color: #a07914;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.tip h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.tip p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+.sample-btn {
+  margin-top: 20px;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .upload-options, .tips { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-dna"></i></div>
+      BioBuddy
+    </a>
+    <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="upload.html" class="active">Upload</a></li>
+      <li><a href="summaries.html">Summaries</a></li>
+      <li><a href="questions.html">Practice</a></li>
+      <li><a href="mock-exam.html">Mock Exam</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="container" style="max-width: 820px;">
+
+    <div class="upload-hero">
+      <h1>📥 Upload Your Biology Textbook</h1>
+      <p>Drop a PDF, DOCX, or TXT file — BioBuddy will read it, split it into chapters, and create summaries &amp; practice questions automatically.</p>
+    </div>
+
+    <!-- Dropzone -->
+    <div class="dropzone" id="dropzone" role="button" tabindex="0">
+      <div class="dropzone-icon">
+        <i class="fas fa-cloud-upload-alt"></i>
+      </div>
+      <h3>Drag &amp; drop your textbook here</h3>
+      <p>or click to browse your files</p>
+      <button class="btn btn-primary btn-lg" type="button" id="browse-btn">
+        <i class="fas fa-folder-open"></i> Choose File
+      </button>
+      <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden>
+      <div class="file-types">
+        <span class="file-type-badge"><i class="fas fa-file-pdf"></i> PDF</span>
+        <span class="file-type-badge"><i class="fas fa-file-word"></i> DOCX</span>
+        <span class="file-type-badge"><i class="fas fa-file-alt"></i> TXT</span>
+      </div>
+    </div>
+
+    <div class="sample-btn">
+      <button class="btn btn-ghost" id="use-sample">
+        <i class="fas fa-magic"></i> Don't have a textbook? Try a sample chapter
+      </button>
+    </div>
+
+    <!-- Options -->
+    <div class="upload-options">
+      <div class="opt-card">
+        <label>📘 Subject</label>
+        <input class="form-control" type="text" id="subject" value="Biology" placeholder="e.g. Biology">
+      </div>
+      <div class="opt-card">
+        <label>🎓 Grade Level</label>
+        <select class="form-control" id="grade">
+          <option>Grade 8</option>
+          <option selected>Grade 9</option>
+          <option>Grade 10</option>
+          <option>Grade 11</option>
+          <option>Grade 12</option>
+          <option>College</option>
+        </select>
+      </div>
+      <div class="opt-card">
+        <label>❓ Questions per chapter</label>
+        <select class="form-control" id="qcount">
+          <option value="2">Light — 10 per chapter</option>
+          <option value="3" selected>Standard — 15 per chapter</option>
+          <option value="4">Thorough — 20 per chapter</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-card" id="progress-card">
+      <div class="progress-head">
+        <div>
+          <h3 id="progress-title">Processing your textbook...</h3>
+          <p class="text-muted" id="progress-subtitle" style="margin:0;">This usually takes 15–60 seconds</p>
+        </div>
+        <div id="progress-percent" style="font-family:var(--font-heading);font-size:1.8rem;color:var(--bio-green-dark);font-weight:700;">0%</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <div class="progress-steps" id="progress-steps">
+        <div class="p-step" data-step="extract"><i class="fas fa-file-import"></i> Extracting text from file</div>
+        <div class="p-step" data-step="chapters"><i class="fas fa-book-open"></i> Detecting chapters &amp; sections</div>
+        <div class="p-step" data-step="summarize"><i class="fas fa-brain"></i> Generating summaries &amp; key concepts</div>
+        <div class="p-step" data-step="questions"><i class="fas fa-question-circle"></i> Creating practice questions</div>
+        <div class="p-step" data-step="save"><i class="fas fa-save"></i> Saving to your library</div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+        <div><h4>Best results</h4><p>Upload textbook PDFs with clear chapter headings for best chapter detection.</p></div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" style="background:var(--bio-blue-light);color:var(--bio-blue-dark);"><i class="fas fa-shield-alt"></i></div>
+        <div><h4>Private &amp; local</h4><p>Your file is processed right in your browser. Nothing leaves your device.</p></div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon" style="background:var(--bio-coral-light);color:#c94b33;"><i class="fas fa-bolt"></i></div>
+        <div><h4>Super fast</h4><p>Most chapters are summarized and quizzed in under a minute.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container"><p><strong>BioBuddy</strong> — An AI study assistant for Grade 9 biology 🧪</p></div>
+</footer>
+
+<!-- Libraries for PDF and DOCX extraction -->
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/ai-engine.js"></script>
+<script src="js/sample-textbook.js"></script>
+<script src="js/upload.js"></script>
+</body>
+</html>

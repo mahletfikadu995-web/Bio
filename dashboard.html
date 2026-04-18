@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — BioBuddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Dashboard-specific */
+.dash-greeting {
+  background: linear-gradient(135deg, var(--bio-green) 0%, var(--bio-blue) 100%);
+  border-radius: var(--r-xl);
+  padding: 34px 38px;
+  color: white;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.dash-greeting::before, .dash-greeting::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+.dash-greeting::before { width: 200px; height: 200px; right: -60px; top: -60px; }
+.dash-greeting::after { width: 140px; height: 140px; right: 20%; bottom: -70px; }
+.dash-greeting h1 { color: white; margin-bottom: 6px; }
+.dash-greeting p { opacity: 0.95; position: relative; }
+.dash-greeting .btn { position: relative; margin-top: 16px; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  transition: all 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: white;
+  flex-shrink: 0;
+}
+.stat-card .stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-card .stat-label {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.panel {
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.panel-head h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.doc-card {
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  transition: all 0.15s;
+}
+.doc-card:hover { border-color: var(--bio-green); }
+.doc-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--bio-green), var(--bio-blue));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.doc-info .title { font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+.doc-info .meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-muted); }
+.doc-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.progress-bar-sm {
+  height: 6px;
+  background: var(--bio-green-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-sm-fill {
+  height: 100%;
+  background: var(--bio-green);
+  border-radius: 3px;
+}
+
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.activity-item {
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: var(--r-md);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.activity-icon {
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.activity-item .act-text { flex: 1; font-size: 0.9rem; }
+.activity-item .act-time { font-size: 0.75rem; color: var(--ink-muted); }
+
+/* Chapters progress table */
+.chap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.chap-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: var(--r-md);
+  font-size: 0.9rem;
+}
+.chap-num {
+  width: 28px; height: 28px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 28px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.status-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.status-chip.not_started { background: var(--line); color: var(--ink-muted); }
+.status-chip.studying { background: var(--bio-yellow-light); color: #a07914; }
+.status-chip.revised { background: var(--bio-blue-light); color: var(--bio-blue-dark); }
+.status-chip.completed { background: var(--bio-green-light); color: var(--bio-green-dark); }
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-dna"></i></div>
+      BioBuddy
+    </a>
+    <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a href="summaries.html">Summaries</a></li>
+      <li><a href="questions.html">Practice</a></li>
+      <li><a href="mock-exam.html">Mock Exam</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="container">
+
+    <div class="dash-greeting">
+      <h1 id="greeting">👋 Hi there, future biologist!</h1>
+      <p id="greeting-sub">Here's a snapshot of your biology study journey.</p>
+      <a href="upload.html" class="btn" style="background:white;color:var(--bio-green-dark);">
+        <i class="fas fa-plus"></i> Upload New Textbook
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,var(--bio-green),var(--bio-green-dark));"><i class="fas fa-book"></i></div>
+        <div>
+          <div class="stat-value" id="stat-books">0</div>
+          <div class="stat-label">Textbooks</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,var(--bio-blue),var(--bio-blue-dark));"><i class="fas fa-bookmark"></i></div>
+        <div>
+          <div class="stat-value" id="stat-chapters">0</div>
+          <div class="stat-label">Chapters Processed</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,var(--bio-yellow),#e8b73e);color:#8b5a00;"><i class="fas fa-question-circle"></i></div>
+        <div>
+          <div class="stat-value" id="stat-questions">0</div>
+          <div class="stat-label">Practice Questions</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,var(--bio-coral),#ff7158);"><i class="fas fa-file-signature"></i></div>
+        <div>
+          <div class="stat-value" id="stat-exams">0</div>
+          <div class="stat-label">Mock Exams</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- My Textbooks -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-book-open"></i> My Textbooks</h3>
+          <a href="upload.html" class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> Add</a>
+        </div>
+        <div id="doc-list"></div>
+      </div>
+
+      <!-- Activity -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-bolt"></i> Recent Activity</h3>
+        </div>
+        <div class="activity-feed" id="activity-feed"></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Chapter progress -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-chart-line"></i> Chapter Progress</h3>
+          <select class="form-control" id="progress-doc-select" style="max-width: 240px;"></select>
+        </div>
+        <div class="chap-list" id="chap-list"></div>
+      </div>
+
+      <!-- Mock Exams History -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3><i class="fas fa-history"></i> Mock Exam History</h3>
+          <a href="mock-exam.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Exam</a>
+        </div>
+        <div id="exam-history"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container"><p><strong>BioBuddy</strong> — An AI study assistant for Grade 9 biology 🧪</p></div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

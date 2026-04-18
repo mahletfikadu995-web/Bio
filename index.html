@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioBuddy — Your AI Biology Study Buddy</title>
+<meta name="description" content="Turn biology textbooks into easy summaries, practice questions, and mock exams. The AI study buddy built for Grade 9 students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Landing-specific */
+.hero {
+  position: relative;
+  padding: 80px 0 60px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bio-yellow-light);
+  color: #a07914;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero h1 .highlight {
+  background: linear-gradient(120deg, var(--bio-green) 0%, var(--bio-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin-bottom: 30px;
+  max-width: 560px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat strong {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--bio-green-dark);
+}
+.hero-stat span { font-size: 0.85rem; color: var(--ink-muted); }
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+}
+
+/* Illustration using pure CSS/SVG */
+.hero-card {
+  position: absolute;
+  background: white;
+  border-radius: var(--r-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+}
+.hero-card:hover { transform: rotate(-3deg) translateY(-4px); }
+
+.hero-card-1 {
+  top: 20px; left: 20px;
+  width: 220px;
+  transform: rotate(-6deg);
+}
+.hero-card-1:hover { transform: rotate(-6deg) translateY(-4px); }
+.hero-card-2 {
+  bottom: 40px; right: 20px;
+  width: 240px;
+  transform: rotate(4deg);
+}
+.hero-card-2:hover { transform: rotate(4deg) translateY(-4px); }
+.hero-card-3 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-1deg);
+  width: 260px;
+  z-index: 2;
+}
+.hero-card-3:hover { transform: translate(-50%, -50%) rotate(-1deg) translateY(-4px); }
+
+.hero-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.mini-bar {
+  height: 8px;
+  background: var(--bio-green-light);
+  border-radius: 4px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+.mini-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--bio-green);
+  width: 75%;
+  border-radius: 4px;
+}
+.mini-line {
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  margin: 4px 0;
+}
+.mini-line.w-80 { width: 80%; }
+.mini-line.w-60 { width: 60%; }
+.mini-line.w-90 { width: 90%; }
+
+.hero-blob-1 {
+  top: -60px; right: -40px;
+  width: 280px; height: 280px;
+  background: var(--bio-green);
+}
+.hero-blob-2 {
+  bottom: -40px; left: -60px;
+  width: 240px; height: 240px;
+  background: var(--bio-blue);
+}
+.hero-blob-3 {
+  top: 50%; left: 40%;
+  width: 180px; height: 180px;
+  background: var(--bio-yellow);
+}
+
+/* ===== Features ===== */
+.features {
+  padding: 80px 0;
+  background: white;
+  position: relative;
+}
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 50px;
+}
+.section-head .eyebrow {
+  color: var(--bio-green-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section-head p { color: var(--ink-soft); font-size: 1.05rem; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.feature-card {
+  background: white;
+  padding: 28px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 16px;
+}
+.feature-icon.green { background: linear-gradient(135deg, var(--bio-green), var(--bio-green-dark)); }
+.feature-icon.blue { background: linear-gradient(135deg, var(--bio-blue), var(--bio-blue-dark)); }
+.feature-icon.yellow { background: linear-gradient(135deg, var(--bio-yellow), #e8b73e); color: #8b5a00; }
+.feature-icon.coral { background: linear-gradient(135deg, var(--bio-coral), #ff7158); }
+.feature-icon.purple { background: linear-gradient(135deg, var(--bio-purple), #8a6cf6); }
+.feature-icon.teal { background: linear-gradient(135deg, #4fd1c5, #2ea89c); }
+
+.feature-card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+.feature-card p { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ===== How it works ===== */
+.how {
+  padding: 80px 0;
+  background: linear-gradient(180deg, var(--bio-green-light) 0%, var(--bg) 100%);
+  position: relative;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  counter-reset: step;
+}
+.step {
+  background: white;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  text-align: center;
+  border: 1px solid var(--line);
+  position: relative;
+}
+.step-num {
+  width: 44px;
+  height: 44px;
+  background: var(--bio-green);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 auto 14px;
+  box-shadow: 0 4px 12px rgba(52, 199, 122, 0.4);
+}
+.step h4 { margin-bottom: 6px; }
+.step p { font-size: 0.9rem; color: var(--ink-soft); }
+
+/* ===== CTA ===== */
+.cta-section {
+  padding: 80px 0;
+}
+.cta-box {
+  background: linear-gradient(135deg, var(--bio-green) 0%, var(--bio-blue) 100%);
+  border-radius: var(--r-xl);
+  padding: 60px 40px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.cta-box::before, .cta-box::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+}
+.cta-box::before { width: 200px; height: 200px; top: -50px; right: -50px; }
+.cta-box::after { width: 140px; height: 140px; bottom: -30px; left: 10%; }
+.cta-box h2 { color: white; margin-bottom: 12px; position: relative; }
+.cta-box p { font-size: 1.05rem; opacity: 0.95; margin-bottom: 24px; position: relative; }
+.cta-box .btn { position: relative; }
+
+/* ===== Testimonials ===== */
+.testimonials {
+  padding: 80px 0;
+  background: white;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testimonial {
+  background: var(--bg);
+  padding: 24px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+}
+.testimonial .stars { color: var(--bio-yellow); margin-bottom: 10px; }
+.testimonial blockquote { color: var(--ink-soft); font-style: italic; margin-bottom: 14px; }
+.testimonial .author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bio-green), var(--bio-blue));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.author strong { font-size: 0.95rem; }
+.author small { display: block; color: var(--ink-muted); font-size: 0.8rem; }
+
+@media (max-width: 820px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { min-height: 360px; }
+  .feature-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .steps { grid-template-columns: 1fr; }
+  .hero-card-1, .hero-card-2 { width: 180px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-dna"></i></div>
+      BioBuddy
+    </a>
+    <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a href="summaries.html">Summaries</a></li>
+      <li><a href="questions.html">Practice</a></li>
+      <li><a href="mock-exam.html">Mock Exam</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="upload.html" class="btn btn-primary btn-sm">Get Started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="blob hero-blob-1"></div>
+  <div class="blob hero-blob-2"></div>
+  <div class="blob hero-blob-3"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <i class="fas fa-seedling"></i> Built for Grade 9 biology
+        </div>
+        <h1>
+          Turn thick biology books into
+          <span class="highlight">easy-to-study notes</span>
+          in minutes 🌱
+        </h1>
+        <p class="hero-sub">
+          BioBuddy reads your textbook, creates friendly chapter summaries,
+          pulls out key concepts, and builds practice questions &amp; mock exams —
+          so you can stop re-reading and start revising smarter.
+        </p>
+        <div class="hero-ctas">
+          <a href="upload.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-cloud-upload-alt"></i> Upload Your Textbook
+          </a>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">
+            <i class="fas fa-play-circle"></i> See How It Works
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>5+</strong><span>Study tools in one</span></div>
+          <div class="hero-stat"><strong>10×</strong><span>Faster revision</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>From your own book</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Floating cards illustration -->
+        <div class="hero-card hero-card-1">
+          <h4><span style="color:var(--bio-green)"><i class="fas fa-leaf"></i></span> Chapter 3</h4>
+          <div style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:8px;">Photosynthesis</div>
+          <div class="mini-line w-90"></div>
+          <div class="mini-line w-80"></div>
+          <div class="mini-line w-60"></div>
+          <div class="mini-bar"></div>
+          <div style="font-size:0.75rem;color:var(--bio-green-dark);font-weight:700;">75% revised</div>
+        </div>
+
+        <div class="hero-card hero-card-3">
+          <h4><span style="color:var(--bio-blue)"><i class="fas fa-microscope"></i></span> Quick Summary</h4>
+          <p style="font-size:0.85rem;color:var(--ink-soft);">
+            The cell is the basic unit of life. All living things are made of cells that
+            perform specific functions...
+          </p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+            <span class="badge">Cell</span>
+            <span class="badge badge-blue">Nucleus</span>
+            <span class="badge badge-yellow">Organelle</span>
+          </div>
+        </div>
+
+        <div class="hero-card hero-card-2">
+          <h4><span style="color:var(--bio-coral)"><i class="fas fa-question-circle"></i></span> MCQ</h4>
+          <p style="font-size:0.85rem;margin-bottom:8px;">What produces energy in the cell?</p>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="padding:6px 10px;background:var(--bio-green-light);border-radius:8px;font-size:0.8rem;font-weight:700;color:var(--bio-green-dark);">
+              <i class="fas fa-check-circle"></i> Mitochondria
+            </div>
+            <div style="padding:6px 10px;background:var(--line);border-radius:8px;font-size:0.8rem;">Nucleus</div>
+            <div style="padding:6px 10px;background:var(--line);border-radius:8px;font-size:0.8rem;">Ribosome</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">What BioBuddy does</div>
+      <h2>Six superpowers to study smarter 🚀</h2>
+      <p>Everything you need in one friendly place — no tabs, no chaos, just clean biology notes and practice.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon green"><i class="fas fa-cloud-upload-alt"></i></div>
+        <h3>Upload Any Textbook</h3>
+        <p>Drop in your PDF or DOCX biology book. BioBuddy reads every chapter automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue"><i class="fas fa-file-alt"></i></div>
+        <h3>Smart Summaries</h3>
+        <p>Long chapters become short, clear notes with key concepts and definitions highlighted.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon yellow"><i class="fas fa-lightbulb"></i></div>
+        <h3>Key Concepts</h3>
+        <p>The most important biology terms — cell, photosynthesis, DNA — pulled out for you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon coral"><i class="fas fa-question-circle"></i></div>
+        <h3>Practice Questions</h3>
+        <p>MCQs, short answers, fill-in-the-blanks, true/false — generated directly from your book.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon purple"><i class="fas fa-file-signature"></i></div>
+        <h3>Mock Exams</h3>
+        <p>Build custom tests by chapter, difficulty, and question count. Export as a real exam paper.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon teal"><i class="fas fa-chart-line"></i></div>
+        <h3>Progress Dashboard</h3>
+        <p>Track which chapters you've studied, revised, and mastered — all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From textbook to exam-ready in 4 steps 🧪</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>📥 Upload</h4>
+        <p>Add your biology PDF or DOCX. We read it page by page.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>📖 Summarize</h4>
+        <p>AI turns each chapter into short notes &amp; key concepts.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>❓ Practice</h4>
+        <p>Try MCQs, fill-blanks, and short-answer questions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>📄 Exam Ready</h4>
+        <p>Build a mock exam, export to PDF, and ace the real one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Loved by students</div>
+      <h2>Less stress, better grades ✨</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I uploaded my bio textbook and got chapter summaries instantly. Saved me hours before the test!"</blockquote>
+        <div class="author">
+          <div class="author-avatar">AM</div>
+          <div><strong>Aisha M.</strong><small>Grade 9 student</small></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The mock exams are exactly like my school tests. My scores went up after just two weeks."</blockquote>
+        <div class="author">
+          <div class="author-avatar">RK</div>
+          <div><strong>Rohan K.</strong><small>Grade 9 student</small></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Honestly the cutest study app. The chapter cards make biology way less scary."</blockquote>
+        <div class="author">
+          <div class="author-avatar">LC</div>
+          <div><strong>Lily C.</strong><small>Grade 9 student</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to meet your new study buddy? 🧬</h2>
+      <p>Upload your first biology chapter in under a minute. No sign-up needed.</p>
+      <a href="upload.html" class="btn btn-lg" style="background:white;color:var(--bio-green-dark);">
+        <i class="fas fa-rocket"></i> Start Studying for Free
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>
+      <strong>BioBuddy</strong> — An AI study assistant for Grade 9 biology 🧪
+      <br>
+      <small>Built with ❤️ for curious students everywhere.</small>
+    </p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+</body>
+</html>
